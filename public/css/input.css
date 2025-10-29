@@ -1,0 +1,318 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+@import 'tailwindcss';
+@import 'tw-animate-css';
+@import url('https://fonts.googleapis.com/css2?family=Baskervville:ital,wght@0,400..700;1,400..700&display=swap');
+
+/* ========================================
+   Variants
+======================================== */
+@custom-variant dark (&:is(.dark *));
+
+/* ========================================
+   Base Colors and Variables
+======================================== */
+:root {
+  /* Base colors */
+  --color-primary: #553921;
+  --color-secondary: #816c55;
+  --color-accent: #976b29;
+  --color-light: #f4eac4;
+  --color-dark: #221400;
+
+  /* Light theme */
+  --background: #ffffff;
+  --foreground: var(--color-dark);
+  --card: #ffffff;
+  --card-foreground: var(--color-dark);
+  --popover: #ffffff;
+  --popover-foreground: var(--color-dark);
+  --primary: var(--color-primary);
+  --primary-foreground: #ffffff;
+  --secondary: var(--color-light);
+  --secondary-foreground: var(--color-dark);
+  --muted: #f5f5f5;
+  --muted-foreground: #6b7280;
+  --accent: var(--color-light);
+  --accent-foreground: var(--color-dark);
+  --destructive: #ef4444;
+  --destructive-foreground: #ffffff;
+  --border: #e5e7eb;
+  --input: #e5e7eb;
+  --ring: var(--color-accent);
+  --radius: 0.5rem;
+
+  /* Chart colors */
+  --chart-1: var(--color-primary);
+  --chart-2: var(--color-secondary);
+  --chart-3: var(--color-accent);
+  --chart-4: var(--color-light);
+  --chart-5: #d1b78a;
+
+  /* Sidebar */
+  --sidebar: #ffffff;
+  --sidebar-foreground: var(--color-dark);
+  --sidebar-primary: var(--color-primary);
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: var(--color-light);
+  --sidebar-accent-foreground: var(--color-dark);
+  --sidebar-border: #e5e7eb;
+  --sidebar-ring: var(--color-accent);
+}
+
+/* ========================================
+   Dark Theme
+======================================== */
+.dark {
+  --background: #121212;
+  --foreground: #f3f4f6;
+  --card: #1e1e1e;
+  --card-foreground: #f3f4f6;
+  --popover: #1e1e1e;
+  --popover-foreground: #f3f4f6;
+  --primary: var(--color-accent);
+  --primary-foreground: #1e1e1e;
+  --secondary: #2d2d2d;
+  --secondary-foreground: #f3f4f6;
+  --muted: #2d2d2d;
+  --muted-foreground: #9ca3af;
+  --accent: #2d2d2d;
+  --accent-foreground: #f3f4f6;
+  --destructive: #7f1d1d;
+  --destructive-foreground: #fecaca;
+  --border: #374151;
+  --input: #374151;
+  --ring: var(--color-accent);
+
+  /* Chart colors */
+  --chart-1: var(--color-accent);
+  --chart-2: #d1b78a;
+  --chart-3: var(--color-light);
+  --chart-4: #a78c63;
+  --chart-5: #6b4e2f;
+
+  /* Sidebar */
+  --sidebar: #1e1e1e;
+  --sidebar-foreground: #f3f4f6;
+  --sidebar-primary: var(--color-accent);
+  --sidebar-primary-foreground: #1e1e1e;
+  --sidebar-accent: #2d2d2d;
+  --sidebar-accent-foreground: #f3f4f6;
+  --sidebar-border: #374151;
+  --sidebar-ring: var(--color-accent);
+}
+
+/* ========================================
+   Tailwind Theme Variables
+======================================== */
+@theme inline {
+  --font-sans: 'Geist', 'Geist Fallback';
+  --font-mono: 'Geist Mono', 'Geist Mono Fallback';
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+/* ========================================
+   Base Styles
+======================================== */
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+}
+
+h1, h2, h3 {
+  font-family: 'Baskervville', serif;
+}
+
+/* ========================================
+   Hero Image Slider
+======================================== */
+.hero-slider {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  overflow: hidden;
+}
+
+.hero-image {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 1.5s ease-in-out, transform 1.5s ease-in-out;
+}
+
+.hero-image.active {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* Mobile Menu */
+.mobile-menu {
+  transform: translateX(100%);
+  transition: transform 0.3s ease-in-out;
+}
+
+.mobile-menu.open {
+  transform: translateX(0);
+}
+
+/* ========================================
+   Animations
+======================================== */
+@keyframes fadeSlide {
+  0%, 20% { opacity: 1; transform: scale(1); }
+  25%, 100% { opacity: 0; transform: scale(1); }
+}
+
+@keyframes slideLeft {
+  0%, 20% { opacity: 0; transform: translateX(100px); }
+  25%, 45% { opacity: 1; transform: translateX(0); }
+  50%, 100% { opacity: 0; transform: translateX(-100px); }
+}
+
+@keyframes slideRight {
+  0%, 40% { opacity: 0; transform: translateX(-100px); }
+  45%, 65% { opacity: 1; transform: translateX(0); }
+  70%, 100% { opacity: 0; transform: translateX(100px); }
+}
+
+@keyframes zoomSlide {
+  0%, 60% { opacity: 0; transform: scale(1.3); }
+  65%, 85% { opacity: 1; transform: scale(1); }
+  90%, 100% { opacity: 0; transform: scale(0.8); }
+}
+
+@keyframes rotateSlide {
+  0%, 80% { opacity: 0; transform: scale(0.8) rotate(-5deg); }
+  85%, 95% { opacity: 1; transform: scale(1) rotate(0deg); }
+  100% { opacity: 0; transform: scale(1.1) rotate(5deg); }
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideInLeft {
+  from { opacity: 0; transform: translateX(-30px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes slideInRight {
+  from { opacity: 0; transform: translateX(30px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+/* ========================================
+   Animation Utilities
+======================================== */
+.animate-fadeInUp { animation: fadeInUp 0.8s ease-out forwards; }
+.animate-fadeIn { animation: fadeIn 1s ease-out forwards; }
+.animate-slideInLeft { animation: slideInLeft 0.8s ease-out forwards; }
+.animate-slideInRight { animation: slideInRight 0.8s ease-out forwards; }
+.animate-float { animation: float 3s ease-in-out infinite; }
+
+/* ========================================
+   Hover Effects
+======================================== */
+.value-card,
+.service-card,
+.mission-card,
+.benefit-item {
+  transition: all 0.3s ease;
+}
+
+.value-card:hover {
+  transform: translateY(-12px) scale(1.03);
+  box-shadow: 0 10px 30px rgba(85, 57, 33, 0.2);
+}
+
+.mission-card:hover,
+.service-card:hover {
+  transform: translateY(-8px);
+}
+
+.benefit-item:hover {
+  transform: scale(1.05);
+}
+
+/* ========================================
+   Text Reveal Animation
+======================================== */
+@keyframes textReveal {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+    filter: blur(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}
+
+.text-reveal {
+  animation: textReveal 1s ease-out forwards;
+}
+
+.text-reveal-delay-1 { animation-delay: 0.3s; opacity: 0; }
+.text-reveal-delay-2 { animation-delay: 0.6s; opacity: 0; }
+.text-reveal-delay-3 { animation-delay: 0.9s; opacity: 0; }

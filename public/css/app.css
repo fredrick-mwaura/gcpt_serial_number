@@ -9,6 +9,8 @@
  * Core: General Layout Style
  * -------------------------
  */
+ @import 'tailwindcss';
+ 
 html,
 body {
   height: 100%;
