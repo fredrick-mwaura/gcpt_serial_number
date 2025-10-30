@@ -1,6 +1,37 @@
 @extends('layouts.main')
 @section('title', 'About - GP Consulting & Transport GmbH')
 @section('content')
+  <!-- Mobile menu (Sidebar) -->
+        <div id="mobile-menu" class="mobile-menu md:hidden fixed inset-y-0 right-0 w-64 bg-white shadow-xl z-50">
+            <div class="h-full flex flex-col">
+                <div class="px-4 py-6 border-b border-gray-200 flex items-center justify-center">
+                    <div class="w-20 h-20 rounded-lg">
+                        <img src="./images/logo.png" alt="" class="h-auto w-20 ">
+                    </div>
+                </div>
+                <nav class="flex-1 px-4 py-6 space-y-2">
+                    <a href="index.html" class="flex items-center px-4 py-3 text-base font-medium text-gray-700 hover:bg-gray-100 rounded-lg transition-colors">
+                        <span>Home</span>
+                    </a>
+                    <a href="about.html" class="flex items-center px-4 py-3 text-base font-medium text-gray-700 hover:bg-gray-100 rounded-lg transition-colors">
+                        <span>About</span>
+                    </a>
+                    <a href="services.html" class="flex items-center px-4 py-3 text-base font-medium text-gray-700 hover:bg-gray-100 rounded-lg transition-colors">
+                        <span>Services</span>
+                    </a>
+                    <a href="references.html" class="flex items-center px-4 py-3 text-base font-medium text-gray-700 hover:bg-gray-100 rounded-lg transition-colors">
+                        <span>References</span>
+                    </a>
+                    <a href="contact.html" class="flex items-center px-4 py-3 text-base font-medium text-white bg-gradient-to-r from-primary to-accent rounded-lg hover:opacity-90 transition-opacity">
+                        <span>Contact Us</span>
+                    </a>
+                </nav>
+            </div>
+        </div>
+        <!-- Backdrop -->
+        <div id="mobile-menu-backdrop" class="hidden fixed inset-0 bg-black bg-opacity-50 z-40"></div>
+    </nav>
+
     <!-- Page Header -->
     <section class="relative bg-gradient-to-br from-primary via-secondary to-accent text-white py-24 overflow-hidden">
         <div class="absolute inset-0 opacity-10">
@@ -154,74 +185,59 @@
         </div>
     </section>
     
-    <!-- Values Section -->
-    <section class="py-20 bg-white">
+    <!-- Core Values Section -->
+    <section class="py-20 bg-gradient-to-br from-amber-50 via-orange-50 to-amber-50">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="text-center mb-16 animate-fadeInUp">
                 <h2 class="text-4xl md:text-5xl font-bold text-primary mb-4">Our Core Values</h2>
                 <div class="w-24 h-1 bg-gradient-to-r from-accent to-primary mx-auto mb-6"></div>
-                <p class="text-xl text-secondary max-w-2xl mx-auto">The principles that guide our work and define our company culture</p>
+                <p class="text-xl text-secondary max-w-2xl mx-auto">The principles that guide every decision we make</p>
             </div>
             
-            <div class="grid md:grid-cols-2 gap-8 max-w-5xl mx-auto">
-                <!-- Value 1 -->
-                <div class="value-card bg-gradient-to-br from-amber-50 to-orange-50 rounded-2xl p-8 shadow-lg border-l-4 border-accent animate-fadeInUp stagger-1">
-                    <div class="flex items-start">
-                        <div class="flex-shrink-0 mr-6">
-                            <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-accent to-primary text-white flex items-center justify-center shadow-lg">
-                                <span class="font-bold text-2xl">01</span>
-                            </div>
-                        </div>
-                        <div>
-                            <h3 class="text-2xl font-bold text-primary mb-3">Integrity</h3>
-                            <p class="text-gray-700 leading-relaxed">We conduct our business with the highest ethical standards, ensuring transparency and trust in all our relationships.</p>
-                        </div>
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Value Card 1 -->
+                <div class="value-card bg-white rounded-2xl p-8 shadow-xl border-t-4 border-accent animate-fadeInUp stagger-1">
+                    <div class="w-16 h-16 bg-gradient-to-br from-amber-100 to-orange-100 rounded-2xl flex items-center justify-center mb-6 mx-auto">
+                        <svg class="w-8 h-8 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"></path>
+                        </svg>
                     </div>
+                    <h3 class="text-2xl font-bold text-primary mb-3 text-center">Client Focus</h3>
+                    <p class="text-gray-600 text-center leading-relaxed">Tailored, professional, and respectful solutions designed around your unique needs</p>
                 </div>
                 
-                <!-- Value 2 -->
-                <div class="value-card bg-gradient-to-br from-yellow-50 to-amber-50 rounded-2xl p-8 shadow-lg border-l-4 border-primary animate-fadeInUp stagger-2">
-                    <div class="flex items-start">
-                        <div class="flex-shrink-0 mr-6">
-                            <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-primary to-secondary text-white flex items-center justify-center shadow-lg">
-                                <span class="font-bold text-2xl">02</span>
-                            </div>
-                        </div>
-                        <div>
-                            <h3 class="text-2xl font-bold text-primary mb-3">Excellence</h3>
-                            <p class="text-gray-700 leading-relaxed">We are committed to delivering exceptional service and achieving outstanding results for our clients.</p>
-                        </div>
+                <!-- Value Card 2 -->
+                <div class="value-card bg-white rounded-2xl p-8 shadow-xl border-t-4 border-primary animate-fadeInUp stagger-2">
+                    <div class="w-16 h-16 rounded-2xl flex items-center justify-center mb-6 mx-auto">
+                        <svg class="w-8 h-8 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path>
+                        </svg>
                     </div>
+                    <h3 class="text-2xl font-bold text-primary mb-3 text-center">Transparency</h3>
+                    <p class="text-gray-600 text-center leading-relaxed">Clear and open communication at every step of our partnership</p>
                 </div>
                 
-                <!-- Value 3 -->
-                <div class="value-card bg-gradient-to-br from-orange-50 to-amber-50 rounded-2xl p-8 shadow-lg border-l-4 border-secondary animate-fadeInUp stagger-3">
-                    <div class="flex items-start">
-                        <div class="flex-shrink-0 mr-6">
-                            <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-secondary to-accent text-white flex items-center justify-center shadow-lg">
-                                <span class="font-bold text-2xl">03</span>
-                            </div>
-                        </div>
-                        <div>
-                            <h3 class="text-2xl font-bold text-primary mb-3">Innovation</h3>
-                            <p class="text-gray-700 leading-relaxed">We embrace new ideas and technologies to provide cutting-edge solutions to our clients' challenges.</p>
-                        </div>
+                <!-- Value Card 3 -->
+                <div class="value-card bg-white rounded-2xl p-8 shadow-xl border-t-4 border-secondary animate-fadeInUp stagger-3">
+                    <div class="w-16 h-16 bg-gradient-to-br from-orange-100 to-amber-100 rounded-2xl flex items-center justify-center mb-6 mx-auto">
+                        <svg class="w-8 h-8 text-secondary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                        </svg>
                     </div>
+                    <h3 class="text-2xl font-bold text-primary mb-3 text-center">Responsibility</h3>
+                    <p class="text-gray-600 text-center leading-relaxed">Delivering on commitments and standing firmly by our work</p>
                 </div>
                 
-                <!-- Value 4 -->
-                <div class="value-card bg-gradient-to-br from-amber-50 to-yellow-50 rounded-2xl p-8 shadow-lg border-l-4 border-accent animate-fadeInUp stagger-4">
-                    <div class="flex items-start">
-                        <div class="flex-shrink-0 mr-6">
-                            <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-accent to-primary text-white flex items-center justify-center shadow-lg">
-                                <span class="font-bold text-2xl">04</span>
-                            </div>
-                        </div>
-                        <div>
-                            <h3 class="text-2xl font-bold text-primary mb-3">Commitment</h3>
-                            <p class="text-gray-700 leading-relaxed">We are dedicated to our clients' success and go the extra mile to ensure their satisfaction.</p>
-                        </div>
+                <!-- Value Card 4 -->
+                <div class="value-card bg-white rounded-2xl p-8 shadow-xl border-t-4 border-accent animate-fadeInUp stagger-4">
+                    <div class="w-16 h-16 bg-gradient-to-br from-amber-100 to-yellow-100 rounded-2xl flex items-center justify-center mb-6 mx-auto">
+                        <svg class="w-8 h-8 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path>
+                        </svg>
                     </div>
+                    <h3 class="text-2xl font-bold text-primary mb-3 text-center">Integrity</h3>
+                    <p class="text-gray-600 text-center leading-relaxed">Honest, ethical, and trustworthy business practices always</p>
                 </div>
             </div>
         </div>
@@ -243,8 +259,6 @@
                 <a href="contact.html" class="inline-block bg-accent text-white px-10 py-4 rounded-lg font-semibold text-lg hover:bg-opacity-90 transition-all transform hover:scale-105 shadow-xl border-2 border-white border-opacity-30">Contact Us</a>
             </div>
         </div>
-        <script src="{{asset('script.js')}}"></script>
-
     </section>
     
 @endsection

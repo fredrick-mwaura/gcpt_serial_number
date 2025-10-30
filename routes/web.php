@@ -15,6 +15,15 @@ use App\Http\Controllers\HomeController;
 
 use Spatie\Honeypot\ProtectAgainstSpam;
 
+Route::get('/clear-cache', function() {
+    Artisan::call('cache:clear');
+    Artisan::call('config:clear');
+    Artisan::call('config:cache');
+    Artisan::call('view:clear');
+    return "success!";
+    
+});
+
 Route::get('/', function () {
     return view('index');
 });
@@ -29,7 +38,20 @@ Route::get('/contact', [HomeController::class, 'contact'])->name('contact');
 Route::get('/privacy', [HomeController::class, 'privacy'])->name('privacy');
 Route::get('/terms', [HomeController::class, 'terms'])->name('terms');
 
-Route::post('/contact', [HomeController::class, 'store'])->name('contact.store');
+// Contact form submission
+Route::post('/contact', [App\Http\Controllers\MessageController::class, 'store'])->name('messages.store');
+
+// Admin routes
+Route::middleware(['auth'])->group(function () {
+    // Message routes
+    Route::get('/admin/messages', [App\Http\Controllers\MessageController::class, 'index'])->name('messages.index');
+    Route::get('/admin/messages/{message}', [App\Http\Controllers\MessageController::class, 'show'])->name('messages.show');
+    
+    // Dashboard
+    Route::get('/admin/dashboard', function () {
+        return view('admin.dashboard');
+    })->name('dashboard');
+});
 
 Route::get('login', [App\Http\Controllers\Auth\LoginController::class, 'showLoginForm'])->name('login');
 Route::post('login', [App\Http\Controllers\Auth\LoginController::class, 'login']);

@@ -124,9 +124,6 @@ $(document).ready(function() {
 // ==========================
 // Contact Form Submission
 // ==========================
-// ==========================
-// Contact Form Submission
-// ==========================
 $(document).ready(function() {
     $('#contactForm').on('submit', function(e) {
         e.preventDefault();
@@ -189,7 +186,9 @@ $(document).ready(function() {
                     if (status === 'timeout') {
                         errorMessage = 'Request timed out. Please try again.';
                     } else if (xhr.status === 422 && xhr.responseJSON && xhr.responseJSON.errors) {
-                        errorMessage = xhr.responseJSON.errors;
+                        // Convert validation errors object to readable text
+                        const errors = xhr.responseJSON.errors;
+                        errorMessage = Object.values(errors).flat().join('<br>');
                     } else if (xhr.status === 500) {
                         errorMessage = 'Server error. Please try again later.';
                     } else if (xhr.status === 404) {
@@ -308,51 +307,6 @@ $(document).ready(function() {
 });
 
 // ==========================
-// Contact Form Submission (Enhanced)
-// ==========================
-$(document).ready(function() {
-  const $contactForm = $('#contactForm');
-  const $formMessage = $('#form-message');
-
-  if ($contactForm.length) {
-    $contactForm.on('submit', function(e) {
-      e.preventDefault();
-      
-      // Get form data
-      const formData = new FormData(this);
-      const data = Object.fromEntries(formData);
-      
-      // Show loading state
-      const $submitButton = $contactForm.find('button[type="submit"]');
-      const originalText = $submitButton.html();
-      $submitButton.html('Sending...').prop('disabled', true);
-      
-      // Simulate form submission (replace with actual API call)
-      setTimeout(() => {
-        // send the data to your server
-
-        // Show success message
-        $formMessage
-          .removeClass('hidden')
-          .attr('class', 'mt-4 p-4 bg-green-100 text-green-700 rounded-lg')
-          .html('Thank you for your message! We will get back to you soon.');
-
-        // Reset form
-        $contactForm.trigger("reset");
-
-        // Reset button
-        $submitButton.html(originalText).prop('disabled', false);
-
-        // Scroll to message
-        $('html, body').animate({
-          scrollTop: $formMessage.offset().top - 100
-        }, 500);
-      }, 1500);
-    });
-  }
-});
-
-// ==========================
 // Serial Number Verification Form
 // ==========================
 $(document).ready(function() {
@@ -447,8 +401,8 @@ $(document).ready(function() {
       '<svg class="h-5 w-5 text-green-400 mr-3 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" /></svg>' :
       '<svg class="h-5 w-5 text-red-400 mr-3 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z" clip-rule="evenodd" /></svg>';
     
-    const bgColor = type === 'success' ? 'bg-green-50 border-green-200' : 'bg-red-50 border-red-200';
-    const textColor = type === 'success' ? 'text-green-700' : 'text-red-700';
+    const bgColor = type === 'success' ? 'bg-green-50 border-green-200' : 'bg-red-90 border-red-200';
+    const textColor = type === 'success' ? 'text-green-700' : 'text-red-800';
     
     $responseMessage.html(`
       <div class="${bgColor} border border-solid rounded-lg p-4">

@@ -1,0 +1,48 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use App\Models\Message;
+use Illuminate\Http\Request;
+
+class MessageController extends Controller
+{
+    public function store(Request $request)
+    {
+        $validated = $request->validate([
+            'title' => 'required|string|in:mr,mrs,ms,dr,prof',
+            'firstName' => 'required|string|max:255',
+            'lastName' => 'required|string|max:255',
+            'email' => 'required|email|max:255',
+            'phone' => 'required|string|max:20',
+            'city' => 'required|string|max:255',
+            'interest' => 'required|string|max:255',
+            'message' => 'required|string',
+            'gdpr_consent' => 'required|accepted',
+        ]);
+
+        // Add the full name to the validated data
+        $validated['name'] = trim("{$validated['title']} {$validated['firstName']} {$validated['lastName']}");
+        
+        // Create the message
+        Message::create($validated);
+        
+        return redirect()->back()->with('success', 'Your message has been sent successfully!');
+    }
+
+    public function index()
+    {
+        $messages = Message::latest()->paginate(10);
+        return view('admin.messages.index', compact('messages'));
+    }
+
+    public function show(Message $message)
+    {
+        // Mark as read when viewed
+        if (!$message->is_read) {
+            $message->update(['is_read' => true]);
+        }
+        
+        return view('admin.messages.show', compact('message'));
+    }
+}

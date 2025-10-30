@@ -197,49 +197,61 @@
                 </div>
             </div>
 
-            <!-- Your Rights -->
-            <div class="mt-16 mb-16 animate-fadeInUp bg-gradient-to-br from-primary to-accent text-white rounded-2xl p-10 shadow-2xl">
-                <h2 class="text-3xl font-bold mb-6">Your Rights</h2>
-                <p class="text-amber-100 text-lg mb-6">You have the following rights under Swiss and EU law:</p>
-                <div class="grid md:grid-cols-2 gap-4">
-                    <div class="flex items-start">
-                        <svg class="w-6 h-6 text-amber-300 mr-3 flex-shrink-0 mt-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
-                        </svg>
-                        <span>Right to access and obtain a copy of your personal data</span>
-                    </div>
-                    <div class="flex items-start">
-                        <svg class="w-6 h-6 text-amber-300 mr-3 flex-shrink-0 mt-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
-                        </svg>
-                        <span>Right to rectification of inaccurate or incomplete data</span>
-                    </div>
-                    <div class="flex items-start">
-                        <svg class="w-6 h-6 text-amber-300 mr-3 flex-shrink-0 mt-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
-                        </svg>
-                        <span>Right to erasure ("right to be forgotten") where applicable</span>
-                    </div>
-                    <div class="flex items-start">
-                        <svg class="w-6 h-6 text-amber-300 mr-3 flex-shrink-0 mt-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
-                        </svg>
-                        <span>Right to restrict or object to processing</span>
-                    </div>
-                    <div class="flex items-start">
-                        <svg class="w-6 h-6 text-amber-300 mr-3 flex-shrink-0 mt-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
-                        </svg>
-                        <span>Right to data portability</span>
-                    </div>
-                    <div class="flex items-start">
-                        <svg class="w-6 h-6 text-amber-300 mr-3 flex-shrink-0 mt-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
-                        </svg>
-                        <span>Right to withdraw consent at any time</span>
-                    </div>
-                </div>
+    <!-- Your Rights -->
+    <div class="mt-16 mb-16 animate-fadeInUp bg-gradient-to-br from-primary to-accent text-white rounded-2xl p-10 shadow-2xl">
+        <h2 class="text-3xl font-bold mb-6">Your Rights</h2>
+        <p class="text-green-100 text-lg mb-6">You have the following rights under Swiss and EU law:</p>
+        <div class="grid md:grid-cols-2 gap-4">
+            <div class="flex items-start">
+                <svg class="w-6 h-6 text-green-400 mr-3 flex-shrink-0 mt-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                </svg>
+                <span>Right to access and obtain a copy of your personal data</span>
             </div>
+
+            <div class="flex items-start">
+                <svg class="w-6 h-6 text-green-400 mr-3 flex-shrink-0 mt-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                </svg>
+                <span>Right to rectification of inaccurate or incomplete data</span>
+            </div>
+
+            <div class="flex items-start">
+                <svg class="w-6 h-6 text-green-400 mr-3 flex-shrink-0 mt-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                </svg>
+                <span>Right to erasure ("right to be forgotten") where applicable</span>
+            </div>
+
+            <div class="flex items-start">
+                <svg class="w-6 h-6 text-green-400 mr-3 flex-shrink-0 mt-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                </svg>
+                <span>Right to restrict or object to processing</span>
+            </div>
+
+            <div class="flex items-start">
+                <svg class="w-6 h-6 text-green-400 mr-3 flex-shrink-0 mt-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                </svg>
+                <span>Right to data portability</span>
+            </div>
+
+            <div class="flex items-start">
+                <svg class="w-6 h-6 text-green-400 mr-3 flex-shrink-0 mt-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                </svg>
+                <span>Right to withdraw consent at any time</span>
+            </div>
+        </div>
+    </div>
+
         </div>
     </section>
 

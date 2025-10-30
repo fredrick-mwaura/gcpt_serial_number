@@ -43,7 +43,7 @@
             
             <div class="message">
                 <strong>Message:</strong><br>
-                {{ nl2br(e($message)) }}
+                {{ $userMessage }}
             </div>
         </div>
         

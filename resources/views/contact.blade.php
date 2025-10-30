@@ -1,7 +1,7 @@
 @extends('layouts.main')
 @section('title', 'Contact us - GP Consulting & Transport GmbH')
 @section('content')
-    <!-- Hero Section -->
+ <!-- Hero Section -->
     <section class="relative bg-gradient-to-br from-primary via-secondary to-accent text-white py-20 overflow-hidden">
         <div class="absolute inset-0 opacity-10">
             <div class="absolute inset-0" style="background-image: url('https://images.unsplash.com/photo-1553877522-43269d4ea984?w=1600'); background-size: cover; background-position: center;"></div>
@@ -62,7 +62,13 @@
                 <!-- Contact Form -->
                 <div class="lg:col-span-2">
                     <div class="bg-white rounded-3xl p-8 md:p-12 shadow-2xl hover:shadow-3xl transition-shadow duration-300">
-                        <form id="contactForm" action="{{ route('contact.store') }}" method="POST" class="space-y-6">
+                        @if(session('success'))
+                            <div class="mb-6 p-4 bg-green-100 border border-green-400 text-green-700 rounded-lg">
+                                {{ session('success') }}
+                            </div>
+                        @endif
+                        
+                        <form action="{{ route('messages.store') }}" method="POST" class="space-y-6" id="contactForm">
                             @csrf
                             <div class="grid md:grid-cols-2 gap-6">
                                 <!-- Title -->
@@ -146,10 +152,10 @@
 
                                 <!-- Privacy Policy -->
                                 <div class="md:col-span-2 flex items-start gap-3">
-                                    <input id="privacy" name="privacy" type="checkbox" required
+                                    <input id="gdpr_consent" name="gdpr_consent" type="checkbox" value="1" required
                                         class="mt-1 w-5 h-5 text-accent focus:ring-accent/50 border-gray-300 rounded cursor-pointer">
-                                    <label for="privacy" class="text-lg text-secondary cursor-pointer">
-                                        I have read and agree to the <a href="privacy.html" class="text-secondary hover:text-primary font-semibold underline">Privacy Policy</a> <span class="text-red-500">*</span>
+                                    <label for="gdpr_consent" class="text-lg text-secondary cursor-pointer">
+                                        I have read and agree to the <a href="{{ route('privacy') }}" class="text-secondary hover:text-primary font-semibold underline">Privacy Policy</a> <span class="text-red-500">*</span>
                                     </label>
                                 </div>
 
@@ -162,6 +168,16 @@
                                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6" />
                                         </svg>
                                     </button>
+                                    
+                                    @if($errors->any())
+                                        <div class="mt-4 p-4 bg-red-50 border-l-4 border-red-500 text-red-700">
+                                            <ul class="list-disc list-inside">
+                                                @foreach($errors->all() as $error)
+                                                    <li>{{ $error }}</li>
+                                                @endforeach
+                                            </ul>
+                                        </div>
+                                    @endif
                                 </div>
                             </div>
                         </form>

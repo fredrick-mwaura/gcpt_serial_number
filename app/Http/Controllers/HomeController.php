@@ -13,6 +13,7 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Mail;
 use Validator;
 use Illuminate\Support\Facades\Log;
+use App\Models\Message;
 
 class HomeController extends Controller
 {
@@ -35,17 +36,6 @@ class HomeController extends Controller
 
     public function confirm_sno(Request $request)
     {
-        // Log::info('Serial Number Verification Request:', [
-        //     'all_data' => $request->all(),
-        //     'headers' => $request->headers->all(),
-        //     'method' => $request->method(),
-        //     'url' => $request->fullUrl(),
-        //     'ajax' => $request->ajax(),
-        //     'wants_json' => $request->wantsJson(),
-        //     'content_type' => $request->header('Content-Type')
-        // ]);
-
-        // $request->dd();
         
         $serial_number = $request->input('serialnumber');
         
@@ -79,8 +69,6 @@ class HomeController extends Controller
 
     public function Sendemail(Request $request)
     {
-
-
         $rules = [
             'email' => 'required',
             'fname' => 'required',
@@ -128,12 +116,11 @@ class HomeController extends Controller
    public function send($data)
     {
         Mail::send('mail.email', $data, function ($message) use ($data) {
-            $message->to('ceo@yokohama.si')->subject($data['topic']);
-            $message->from("ceo@yokohama.si", $data['fname'] . " " . $data['lname']);
+            $message->to(env('MAIL_USERNAME'))->subject($data['topic']);
+            $message->from(env('MAIL_USERNAME'), $data['fname'] . " " . $data['lname']);
         });
         return true;
     }
-
 
     public function AdminIndex()
     {
@@ -175,7 +162,7 @@ class HomeController extends Controller
 
     public function generateUniqueFileName($file, $destinationPath)
     {
-        $initial = "condoriental_";
+        $initial = env('APP_NAME') ? preg_replace('/\s+/', '_', strtolower(env('APP_NAME'))) . '_' : 'file_';
         $name = $initial . bin2hex(random_bytes(8)) . time() . '.' . $file->getClientOriginalExtension();
         if ($file->move(public_path() . $destinationPath, $name)) {
             return $name;
@@ -249,7 +236,7 @@ class HomeController extends Controller
      */
     public function contact()
     {
-        return view('contact');
+        return view('contact')->withErrors(session('errors'));
     }
 
     /**
@@ -306,15 +293,22 @@ class HomeController extends Controller
      */
     private function sendEmailNotification($data)
     {
-        $toEmail = env('MAIL_FROM_ADDRESS');
-        $toName = env('MAIL_FROM_NAME');
+        $toEmail = env('MAIL_FROM_ADDRESS', 'fredrickmwaura691@gmail.com');
+        $toName = env('MAIL_FROM_NAME', 'Admin');
+        // Log::info('Preparing to send contact form email to: ' . json_encode($data));
+
+        if (empty($toEmail)) {
+            \Log::error('Mail not sent: MAIL_FROM_ADDRESS is missing in .env');
+            return;
+        }
 
         Mail::send('mail.contact', $data, function($message) use ($toEmail, $toName, $data) {
             $message->to($toEmail, $toName)
-                    ->subject('New Contact Form Submission - ' . $data['fullName'])
-                    ->replyTo($data['email'], $data['fullName']);
+                    ->subject('New Contact Form Submission - ' . ($data['fullName'] ?? 'Unknown'))
+                    ->replyTo($data['email'] ?? $toEmail, $data['fullName'] ?? 'Unknown Sender');
         });
     }
+
 
     public function store(Request $request)
     {
@@ -361,7 +355,7 @@ class HomeController extends Controller
                 'phone' => $request->phone,
                 'city' => $request->city,
                 'interest' => $this->getInterestLabel($request->interest),
-                'message' => $request->message,
+                'userMessage' => $request->message,
                 'submitted_at' => now()->format('F j, Y \a\t g:i A'),
                 'ip_address' => $request->ip()
             ];
@@ -369,8 +363,9 @@ class HomeController extends Controller
             // Send email notification
             $this->sendEmailNotification($contactData);
 
-            // Here you can also save to database if needed
-            // $this->saveToDatabase($contactData);
+            $this->Message($contactData);
+
+            Log::info(json_encode($contactData));
 
             return response()->json([
                 'success' => true,
@@ -378,11 +373,11 @@ class HomeController extends Controller
             ]);
 
         } catch (\Exception $e) {
-            \Log::error('Contact form error: ' . $e->getMessage());
+            Log::error('Contact form error: ' . $e->getMessage());
 
             return response()->json([
                 'success' => false,
-                'errors' => 'Sorry, there was an error sending your message. Please try again later.'
+                'errors' => 'Sorry, there was an error sending your message. Please try again later.' + $e->getMessage()
             ], 500);
         }
     }
