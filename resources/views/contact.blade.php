@@ -68,7 +68,7 @@
                             </div>
                         @endif
                         
-                        <form action="{{ route('messages.store') }}" method="POST" class="space-y-6" id="contactForm">
+                        <form action="{{ route('messages.store') }}" method="POST" class="space-y-6">
                             @csrf
                             <div class="grid md:grid-cols-2 gap-6">
                                 <!-- Title -->

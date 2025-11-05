@@ -1,4 +1,5 @@
 @extends('layouts.admin')
+{{-- @extends('layouts.master') --}}
 
 @section('title', 'Dashboard')
 
@@ -63,7 +64,7 @@
                             {{ $message->subject }}
                         </p>
                         <p class="mt-1 text-sm text-gray-500 truncate">
-                            {{ Str::limit($message->message, 100) }}
+                            {{ \Illuminate\Support\Str::limit($message->message, 100) }}
                         </p>
                     </div>
                 </a>

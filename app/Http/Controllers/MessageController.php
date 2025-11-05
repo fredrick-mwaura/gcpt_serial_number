@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Message;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Mail;
 
 class MessageController extends Controller
 {
@@ -20,12 +21,12 @@ class MessageController extends Controller
             'message' => 'required|string',
             'gdpr_consent' => 'required|accepted',
         ]);
-
         // Add the full name to the validated data
         $validated['name'] = trim("{$validated['title']} {$validated['firstName']} {$validated['lastName']}");
         
         // Create the message
         Message::create($validated);
+        
         
         return redirect()->back()->with('success', 'Your message has been sent successfully!');
     }
