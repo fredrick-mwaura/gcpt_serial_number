@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Email Notification</title>
+<title>New Message Notification</title>
 <style>
   body {
     margin: 0;
@@ -91,7 +91,7 @@
   <table role="presentation" class="container">
     <tr>
       <td class="header">
-        <h1>{{ $topic }}</h1>
+        <h1>New Contact Form Message</h1>
       </td>
     </tr>
 
@@ -99,27 +99,22 @@
       <td class="content">
         <h2>Contact Details</h2>
         <table class="data-table">
-          <tr><td><strong>Name:</strong></td><td>{{ $fname }} {{ $lname }}</td></tr>
+          <tr><td><strong>Full Name:</strong></td><td>{{ $name }}</td></tr>
+          <tr><td><strong>Title:</strong></td><td>{{ ucfirst($title) }}</td></tr>
           <tr><td><strong>Email:</strong></td><td>{{ $email }}</td></tr>
-          <tr><td><strong>Company:</strong></td><td>{{ $company }}</td></tr>
-          <tr><td><strong>Job Title:</strong></td><td>{{ $jtitle }}</td></tr>
-          <tr><td><strong>Address:</strong></td>
-              <td>{{ $street1 }} {{ $street2 }} {{ $street3 }}</td></tr>
-          <tr><td><strong>Zip Code:</strong></td><td>{{ $postal_code }}</td></tr>
+          <tr><td><strong>Phone:</strong></td><td>{{ $phone }}</td></tr>
           <tr><td><strong>City:</strong></td><td>{{ $city }}</td></tr>
-          <tr><td><strong>State/Province:</strong></td><td>{{ $state }}</td></tr>
-          <tr><td><strong>Country:</strong></td><td>{{ $country }}</td></tr>
-          <tr><td><strong>Contact Method:</strong></td><td>{{ $contact_method }}</td></tr>
+          <tr><td><strong>Area of Interest:</strong></td><td>{{ $interest }}</td></tr>
         </table>
 
-        <h2 style="margin-top:30px;">Description</h2>
-        <p>{{ $desc }}</p>
+        <h2 style="margin-top:30px;">Message</h2>
+        <p>{{ $user_message }}</p>
       </td>
     </tr>
 
     <tr>
       <td class="footer">
-       Copyright &copy; {{ date('Y') }} Yokohama<br>
+       Copyright &copy; {{ date('Y') }} GP Consulting & Transport GmbH<br>
         You are receiving this email because you submitted a form on our website.
       </td>
     </tr>

@@ -26,7 +26,10 @@ class MessageController extends Controller
         
         // Create the message
         Message::create($validated);
-        
+        $validated['user_message'] = $validated['message'];
+        unset($validated['message']);
+       
+        $this->send($validated);
         
         return redirect()->back()->with('success', 'Your message has been sent successfully!');
     }
@@ -46,4 +49,13 @@ class MessageController extends Controller
         
         return view('admin.messages.show', compact('message'));
     }
+  public function send($data)
+{
+    Mail::send('mail.email', $data, function ($message) use ($data) {
+        $message->to('mwangimuthui955@gmail.com')
+                ->subject('New Contact Form Submission')
+                ->from("ceo@condororiental.com", $data['name']);
+    });
+    return true;
+}
 }
