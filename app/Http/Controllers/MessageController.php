@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Message;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Mail;
+use Illuminate\Support\Facades\Log;
 
 class MessageController extends Controller
 {
@@ -49,13 +50,23 @@ class MessageController extends Controller
         
         return view('admin.messages.show', compact('message'));
     }
-  public function send($data)
+public function send($data)
 {
-    Mail::send('mail.email', $data, function ($message) use ($data) {
-        $message->to('mwangimuthui955@gmail.com')
-                ->subject('New Contact Form Submission')
-                ->from("ceo@condororiental.com", $data['name']);
-    });
-    return true;
+    try {
+        Mail::send('mail.email', $data, function ($message) use ($data) {
+            $message->to('mwangimuthui955@gmail.com')
+                    ->subject('New Contact Form Submission')
+                    ->from('ceo@condororiental.com', $data['name']);
+        });
+
+        // If no exception, Laravel attempted to send it
+        Log::info('Mail sent successfully to mwangimuthui955@gmail.com');
+        return response()->json(['success' => true, 'message' => 'Email sent successfully.']);
+
+    } catch (\Exception $e) {
+        // Log error message
+        Log::error('Mail sending failed: ' . $e->getMessage());
+        return response()->json(['success' => false, 'message' => 'Failed to send email. Check logs for details.']);
+    }
 }
 }
