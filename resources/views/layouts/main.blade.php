@@ -8,7 +8,7 @@
     <link rel="stylesheet" href="{{ asset('css/input.css') }}">
     <link rel="stylesheet" href="{{ asset('css/output.css') }}">
       <!-- ✅ Vite Assets -->
-     @vite(['resources/css/app.css', 'resources/js/app.js'])
+     <!-- @vite(['resources/css/app.css', 'resources/js/app.js']) -->
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
