@@ -7,7 +7,8 @@
     <link rel="icon" type="image/x-icon" href="{{ asset('images/logo.png') }}">
     <link rel="stylesheet" href="{{ asset('css/input.css') }}">
     <link rel="stylesheet" href="{{ asset('css/output.css') }}">
-    <!-- @vite(['resources/css/app.scss', 'resources/js/app.js']) -->
+      <!-- ✅ Vite Assets -->
+     @vite(['resources/css/app.css', 'resources/js/app.js'])
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>

@@ -200,7 +200,7 @@
             <h2 class="text-4xl md:text-5xl font-bold mb-6 animate-fadeInUp">Ready to Get Started?</h2>
             <p class="text-xl mb-10 max-w-2xl mx-auto text-amber-100 animate-fadeInUp">Discover how we can help your business thrive in Switzerland with our proven expertise and dedicated service.</p>
             <div class="flex flex-col sm:flex-row gap-4 justify-center animate-fadeInUp">
-                <a href="services.html" class="inline-block bg-white text-primary px-10 py-4 rounded-lg font-semibold text-lg hover:bg-light transition-all transform hover:scale-105 shadow-xl">Explore Services</a>
+                <a href="{{route('services')}}" class="inline-block bg-white text-primary px-10 py-4 rounded-lg font-semibold text-lg hover:bg-light transition-all transform hover:scale-105 shadow-xl">Explore Services</a>
             </div>
         </div>
         <script src="{{asset('script.js')}}"></script>
