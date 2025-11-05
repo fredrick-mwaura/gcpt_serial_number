@@ -28,7 +28,7 @@
   }
 
   .header {
-    background-color: #004aad;
+    background-color: #5E4022;
     color: #ffffff;
     text-align: center;
     padding: 30px 20px;
@@ -47,7 +47,7 @@
 
   .content h2 {
     font-size: 20px;
-    color: #004aad;
+    color: #5E4022;
     margin-bottom: 15px;
   }
 
